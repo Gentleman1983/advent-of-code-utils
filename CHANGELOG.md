@@ -4,6 +4,9 @@ This document provides an overview to the changes on the different releases...
 ## 2026.0.x
 * t.b.d.
 
+## 2026.0.6
+* Update Gradle to v`9.9.3`
+
 ## 2026.0.5
 * Fixed some issues in accessing version catalog
 * Update mockito monorepo to v`5.25.0`
