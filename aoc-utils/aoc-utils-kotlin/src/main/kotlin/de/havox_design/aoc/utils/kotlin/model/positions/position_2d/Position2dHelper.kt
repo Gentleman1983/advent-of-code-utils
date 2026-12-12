@@ -41,6 +41,9 @@ fun Position2d<Long>.distance(other: Position2d<Long>): Long =
 fun Position2d<Int>.east(offset: Int = 1) =
     Position2d(x + offset, y)
 
+fun Position2d<Int>.move(offset: Position2d<Int>) =
+    Position2d(x + offset.x, y + offset.y)
+
 fun Position2d<Int>.neighbours() =
     listOf(
         Position2d(x + 1, y),

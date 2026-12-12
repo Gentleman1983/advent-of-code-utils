@@ -6,6 +6,8 @@ This document provides an overview to the changes on the different releases...
 
 ## 2026.1.0
 * Update Gradle to v`9.9.4`
+* Imported Advent of Code 2026 day 9 code to utilities
+* Imported Advent of Code 2026 day 10 code to utilities
 
 ## 2026.0.7
 * Update dependency `org.jetbrains.kotlin.jvm` to v`2.5.0`
