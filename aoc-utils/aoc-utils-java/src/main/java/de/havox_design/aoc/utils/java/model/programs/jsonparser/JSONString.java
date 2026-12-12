@@ -11,7 +11,7 @@ public final class JSONString implements CharSequence, JSONEntity {
     /**
      * The string.
      */
-    private String string;
+    private final String string;
 
     /**
      * The constructor.

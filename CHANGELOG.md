@@ -10,6 +10,7 @@ This document provides an overview to the changes on the different releases...
 * Imported Advent of Code 2026 day 9 code to utilities
 * Imported Advent of Code 2026 day 10 code to utilities
 * Imported Advent of Code 2026 day 12 code to utilities
+* Fix SonarQube issues
 
 ## 2026.0.7
 * Update dependency `org.jetbrains.kotlin.jvm` to v`2.5.0`
