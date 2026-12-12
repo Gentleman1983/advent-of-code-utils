@@ -36,3 +36,23 @@ fun <V> Map<Coordinate, V>.yRange() =
 
 fun <V> Map<Coordinate, V>.xRange() =
     keys.minByOrNull { it.x }!!.x to keys.maxByOrNull { it.x }!!.x
+
+fun <V> Map<Coordinate, V>.getRange(): CoordinateRange {
+    val [xStart, xEnd] = xRange()
+    val [yStart, yEnd] = yRange()
+
+    return CoordinateRange(xStart, yStart, xEnd, yEnd)
+}
+
+fun List<String>.toCoordinateMap() =
+    toSpecializedCoordinateMap { char -> char }
+
+fun <T> List<String>.toSpecializedCoordinateMap(converter: (Char) -> T): Map<Coordinate, T> =
+    this
+        .flatMapIndexed { y, line ->
+            line
+                .mapIndexed { x, char ->
+                    Coordinate(x, y) to converter(char)
+                }
+        }
+        .toMap()
