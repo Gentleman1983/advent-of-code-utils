@@ -148,7 +148,7 @@ public class AoC2018Day13MineCartMadness implements AoCFunctionality {
     }
 
     private Iterator<String> getTurns() {
-        String[] turns = new String[]{TURN_LEFT, TURN_STRAIGHT, TURN_RIGHT};
+        String[] turns = {TURN_LEFT, TURN_STRAIGHT, TURN_RIGHT};
 
         return IntStream
                 .iterate(0, i -> (i + 1) % turns.length)
