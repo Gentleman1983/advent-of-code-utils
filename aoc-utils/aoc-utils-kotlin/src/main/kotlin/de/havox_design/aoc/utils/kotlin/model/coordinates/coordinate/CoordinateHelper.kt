@@ -47,7 +47,20 @@ fun <V> Map<Coordinate, V>.getRange(): CoordinateRange {
 fun List<String>.toCoordinateMap() =
     toSpecializedCoordinateMap { char -> char }
 
+fun Sequence<String>.toCoordinateMap() =
+    toSpecializedCoordinateMap { char -> char }
+
 fun <T> List<String>.toSpecializedCoordinateMap(converter: (Char) -> T): Map<Coordinate, T> =
+    this
+        .flatMapIndexed { y, line ->
+            line
+                .mapIndexed { x, char ->
+                    Coordinate(x, y) to converter(char)
+                }
+        }
+        .toMap()
+
+fun <T> Sequence<String>.toSpecializedCoordinateMap(converter: (Char) -> T): Map<Coordinate, T> =
     this
         .flatMapIndexed { y, line ->
             line
